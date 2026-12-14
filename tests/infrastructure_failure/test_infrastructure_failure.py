@@ -1,6 +1,6 @@
 import pytest
 
-from pytest_bazel._impl.main import BazelEnv
+from pytest_bazel._impl.main import BazelEnv, _pytest_version
 from pytest_bazel._impl.main import main as _main
 
 pytest_plugins = ["pytester"]
@@ -104,6 +104,23 @@ def test_plugin_that_fails_to_import(pytester, monkeypatch, tmp_path, plugin, en
 
     assert got in (pytest.ExitCode.INTERNAL_ERROR, pytest.ExitCode.USAGE_ERROR)
     assert pytest.ExitCode(got).name in failure_file.read_text()
+
+
+@pytest.mark.skipif(
+    _pytest_version() < (9, 2), reason="a missing -c is a usage error since 9.2"
+)
+def test_missing_config_file(pytester, tmp_path):
+    pytester.makepyfile("def test_ok(): pass")
+    failure_file = tmp_path / "infrastructure_failure"
+
+    got = _main(
+        args=["-c", "no_such_pytest.ini"],
+        pytest_main=lambda args: pytester.runpytest(*args).ret,
+        env=_env(failure_file),
+    )
+
+    assert got == pytest.ExitCode.USAGE_ERROR
+    assert "USAGE_ERROR" in failure_file.read_text()
 
 
 if __name__ == "__main__":
