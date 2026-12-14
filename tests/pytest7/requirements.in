@@ -1,0 +1,9 @@
+# The oldest pytest that pytest_bazel supports, see `dependencies` in
+# pyproject.toml, and the plugins that the tests use.
+pytest~=7.0.0
+numpy
+pytest-randomly
+pytest-rerunfailures
+pytest-xdist
+pyyaml
+tomli
