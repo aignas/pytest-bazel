@@ -42,8 +42,6 @@ docs = [
     "pyyaml",
     "readthedocs-sphinx-ext",
     "sphinx",
-    "sphinx-autodoc2",
-    "sphinx_rtd_theme",
     "sphinx_rtd_theme>=2.0",
     "typing-extensions"
 ]
