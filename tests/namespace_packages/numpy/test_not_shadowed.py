@@ -8,7 +8,14 @@ real `numpy` for the code under test.
 
 import sys
 
+import pytest
+
 import numpy as np
+from pytest_bazel._impl.config import _pytest_version
+
+pytestmark = pytest.mark.skipif(
+    _pytest_version() < (8, 1), reason="consider_namespace_packages needs pytest 8.1"
+)
 
 
 def test_module_name_includes_the_bazel_package():

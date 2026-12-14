@@ -23,8 +23,8 @@ pygments==2.21.0 \
     # via
     #   -r /tmp/claude-1000/-home-aignas-src-github-aignas-pytest-bazel/edf3a319-6f25-4732-966d-7e2a51dd2510/scratchpad/req.in
     #   pytest
-pytest==9.1.1 \
-    --hash=sha256:1088fbde8f2b49d95a549a195707afa7a76a3ce9bcadc26b6d71f0ffda5fe313 \
-    --hash=sha256:37a86b45efb9a47a61a36449063e8e18d0cab3161329fc099eb21783169c4f0c
+pytest==9.2.0 \
+    --hash=sha256:97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b \
+    --hash=sha256:07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588
     # via -r /tmp/claude-1000/-home-aignas-src-github-aignas-pytest-bazel/edf3a319-6f25-4732-966d-7e2a51dd2510/scratchpad/req.in
 pytest_bazel @ file:///${RUNFILES_DIR}/_main/tests/pytest_bazel-0+build.embed.label-py3-none-any.whl

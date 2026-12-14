@@ -1,6 +1,6 @@
 import pytest
 
-from pytest_bazel._impl.main import BazelEnv, _pytest_args
+from pytest_bazel._impl.main import BazelEnv, _pytest_args, _pytest_version
 from pytest_bazel._impl.tmpdir import _clean_kept_basetemp
 
 pytest_plugins = ["pytester"]
@@ -27,10 +27,17 @@ def _env(tmp_path, *, flag="1"):
     return BazelEnv(env)
 
 
+# Without `tmp_path_retention_policy`, pytest_bazel keeps no `tmp_path`.
+_needs_pytest_7_3 = pytest.mark.skipif(
+    _pytest_version() < (7, 3), reason="tmp_path_retention_policy needs pytest 7.3"
+)
+
+
 def _basetemp(args):
     return next(a for a in args if a.startswith("--basetemp="))
 
 
+@_needs_pytest_7_3
 def test_args(tmp_path):
     args = _pytest_args(args=[], env=_env(tmp_path))
 
@@ -39,6 +46,7 @@ def test_args(tmp_path):
     assert args[i - 1] == "-o"
 
 
+@_needs_pytest_7_3
 def test_on_by_default(tmp_path):
     args = _pytest_args(args=[], env=_env(tmp_path, flag=None))
 
@@ -72,6 +80,7 @@ def test_needs_pytest_7_3(tmp_path, monkeypatch):
     assert _basetemp(args) == f"--basetemp={tmp_path / 'tmp' / 'pytest'}"
 
 
+@_needs_pytest_7_3
 def test_only_failed_tmp_paths_are_kept(pytester, tmp_path):
     pytester.makepyfile(test_mod=_TESTS)
     outputs = tmp_path / "outputs"
@@ -84,6 +93,7 @@ def test_only_failed_tmp_paths_are_kept(pytester, tmp_path):
     assert kept == ["bad.txt"]
 
 
+@_needs_pytest_7_3
 def test_config_file_wins_for_the_retention_policy(pytester, tmp_path):
     pytester.makeini("[pytest]\ntmp_path_retention_policy = all\n")
 

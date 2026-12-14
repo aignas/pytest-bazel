@@ -1,0 +1,14 @@
+load("@rules_python//python/uv:lock.bzl", "lock")
+
+# The requirements of the `pytest7` hub in MODULE.bazel, which CI uses to run
+# the tests on the oldest pytest that pytest_bazel supports:
+#
+#   bazel test //tests/... --config=pytest7
+#
+# bazel run //tests/pytest7:requirements.update
+lock(
+    name = "requirements",
+    srcs = ["requirements.in"],
+    out = "requirements.txt",
+    python_version = "3.9",
+)

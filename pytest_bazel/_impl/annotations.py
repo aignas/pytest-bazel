@@ -8,10 +8,15 @@ See https://bazel.build/reference/test-encyclopedia#test-interaction-filesystem
 
 from collections.abc import Mapping, Sequence
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
 from pytest_bazel._impl.subtests import subtest_name
+
+if TYPE_CHECKING:
+    # `pytest.TerminalReporter` is public since pytest 8.4 only.
+    from _pytest.terminal import TerminalReporter
 
 # The order in which outcomes are listed in the summary.
 _OUTCOMES = ("failed", "error", "passed", "skipped", "xfailed", "xpassed", "deselected")
@@ -73,7 +78,7 @@ def summary(stats: Mapping[str, Sequence[object]]) -> str:
 
 
 def pytest_terminal_summary(
-    terminalreporter: pytest.TerminalReporter, config: pytest.Config
+    terminalreporter: "TerminalReporter", config: pytest.Config
 ) -> None:
     """Write the summary annotation."""
     directory = config.getoption("bazel_annotations_dir")

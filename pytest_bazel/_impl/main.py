@@ -442,6 +442,28 @@ def _usage_error(env: BazelEnv, errors: list[str]) -> int:
     return pytest.ExitCode.USAGE_ERROR
 
 
+def _run_pytest(
+    pytest_main: Callable[[list[str]], Union[int, pytest.ExitCode]],
+    args: list[str],
+) -> Union[int, pytest.ExitCode]:
+    """Run `pytest_main`, return INTERNAL_ERROR if it raises.
+
+    Before 9.2, pytest raises if it cannot import a plugin of `-p` or
+    PYTEST_PLUGINS, e.g. an ImportError, instead of returning an exit code.
+    pytest 9.2 returns USAGE_ERROR for a missing plugin and INTERNAL_ERROR
+    for a broken one.
+    https://github.com/pytest-dev/pytest/issues/993
+    """
+    try:
+        return pytest_main(args)
+    except Exception:
+        # Imported here, as only a failing run needs it.
+        import traceback  # noqa: PLC0415
+
+        traceback.print_exc()
+        return pytest.ExitCode.INTERNAL_ERROR
+
+
 def main(
     args: Optional[list[str]] = None,
     pytest_main: Callable[[list[str]], Union[int, pytest.ExitCode]] = pytest.main,
@@ -482,7 +504,7 @@ def main(
             # without bazel the absolute paths exist and work from any directory.
             stack.enter_context(_relative_warning_paths(Path.cwd()))
         stack.enter_context(_warnings_to_file(env.test_warnings_output_file))
-        exit_code = pytest_main(pytest_args)
+        exit_code = _run_pytest(pytest_main, pytest_args)
 
     kept_basetemp = _kept_basetemp(env)
     if kept_basetemp:
