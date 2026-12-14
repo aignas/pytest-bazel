@@ -86,4 +86,16 @@ Stacks of the pytest-xdist worker gw0:
 ```
 <!-- end -->
 
+## Coverage
+
+`bazel coverage` does not cover the code that runs in the workers. rules_python
+runs the test under coverage.py, which only measures the process of the test
+and not the worker processes that pytest-xdist starts, so the lines that only
+the tests run are reported as not covered. Turn the workers off for coverage
+with `-n 0`, which comes after the `-n` of the target and wins:
+
+```console
+$ bazel coverage //examples/xdist:xdist_test --test_arg=-n0
+```
+
 [pytest-xdist]: https://pypi.org/project/pytest-xdist/
