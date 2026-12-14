@@ -128,6 +128,7 @@ class BazelEnv:
     exact_test_filter = _Flag(default=True)
     # Opt-in flags, which the next major release turns on.
     full_assertion_diffs = _Flag(default=False)
+    ignore_imported_tests = _Flag(default=False)
 
     @property
     def is_test(self) -> bool:

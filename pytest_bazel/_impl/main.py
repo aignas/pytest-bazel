@@ -236,6 +236,12 @@ def _ini_defaults(env: BazelEnv) -> dict[str, str]:
         defaults["truncation_limit_lines"] = "0"
         defaults["truncation_limit_chars"] = "0"
 
+    # https://docs.pytest.org/en/stable/reference/reference.html#confval-collect_imported_tests
+    if env.ignore_imported_tests and _pytest_version() >= (8, 4):
+        # Bazel targets often share tests through `deps`, e.g. a base class
+        # imported into each test module, which pytest would run again there.
+        defaults["collect_imported_tests"] = "false"
+
     # Without args pytest collects everything under the runfiles root, which
     # includes tests of other bazel packages that are pulled in via `deps` or
     # `data`. Limit the collection to the bazel package of the target, pytest

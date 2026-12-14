@@ -1,0 +1,20 @@
+load("@rules_python//python:py_test.bzl", "py_test")
+
+[
+    py_test(
+        name = name,
+        srcs = [
+            "shared.py",
+            "test_a.py",
+        ],
+        args = ["-v"],
+        env = env,
+        main_module = "pytest_bazel",
+        tags = ["manual"],
+        deps = ["//pytest_bazel"],
+    )
+    for name, env in {
+        "collected_test": {},
+        "ignore_imported_tests_test": {"PYTEST_BAZEL_IGNORE_IMPORTED_TESTS": "1"},
+    }.items()
+]
