@@ -225,6 +225,17 @@ def _ini_defaults(env: BazelEnv) -> dict[str, str]:
         # real `numpy`. It is ignored on pytest < 8.1, which has no such option.
         defaults["consider_namespace_packages"] = "true"
 
+    # https://docs.pytest.org/en/stable/reference/reference.html#confval-truncation_limit_lines
+    if (
+        env.full_assertion_diffs
+        and not env.is_bazel_run
+        and _pytest_version() >= (8, 4)
+    ):
+        # pytest cuts the explanation of a failed assert to 8 lines, unless it
+        # runs on CI or with -vv. Under `bazel test` the log is all there is.
+        defaults["truncation_limit_lines"] = "0"
+        defaults["truncation_limit_chars"] = "0"
+
     # Without args pytest collects everything under the runfiles root, which
     # includes tests of other bazel packages that are pulled in via `deps` or
     # `data`. Limit the collection to the bazel package of the target, pytest

@@ -1,0 +1,16 @@
+load("@rules_python//python:py_test.bzl", "py_test")
+
+[
+    py_test(
+        name = name,
+        srcs = ["test_lines.py"],
+        env = env,
+        main_module = "pytest_bazel",
+        tags = ["manual"],
+        deps = ["//pytest_bazel"],
+    )
+    for name, env in {
+        "truncated_test": {},
+        "full_assertion_diffs_test": {"PYTEST_BAZEL_FULL_ASSERTION_DIFFS": "1"},
+    }.items()
+]

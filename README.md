@@ -60,6 +60,7 @@ These parts of the test encyclopedia are out of scope for `pytest_bazel`:
 [docs-namespace-packages]: https://pytest-bazel.readthedocs.io/latest/features/namespace-packages.html
 [docs-premature-exit]: https://pytest-bazel.readthedocs.io/latest/features/premature-exit.html
 [docs-runs-per-test]: https://pytest-bazel.readthedocs.io/latest/features/runs-per-test.html
+[docs-full-assertion-diffs]: https://pytest-bazel.readthedocs.io/latest/features/full-assertion-diffs.html
 [docs-scope-collection]: https://pytest-bazel.readthedocs.io/latest/features/scope-collection.html
 [docs-sharding]: https://pytest-bazel.readthedocs.io/latest/features/sharding.html
 [docs-test-filter]: https://pytest-bazel.readthedocs.io/latest/features/test-filter.html
@@ -133,11 +134,11 @@ approaches.
 
 ## Flags
 
-These behaviours are on by default since 1.0. Turn one off with `0` in the
-`env` of a test, or for all tests with e.g.
+The behaviours with a default of `1` are on by default since 1.0. Turn one
+off with `0` in the `env` of a test, or for all tests with e.g.
 `test --test_env=PYTEST_BAZEL_SCOPE_COLLECTION_TO_PACKAGE=0` in `.bazelrc`.
-Behaviour changes are added behind opt-in flags first, which are turned on in
-the next major release.
+Behaviour changes are added behind opt-in flags with a default of `0` first,
+which are turned on in the next major release. Turn one on with `1`.
 The options that a flag sets, e.g. `junit_logging`, are left as they are when
 the pytest config file sets them. `testpaths` is only left as it is when the
 config file is in the package of the target, and with
@@ -148,6 +149,7 @@ config file is in the package of the target, and with
 | `PYTEST_BAZEL_CONFIG_FROM_PACKAGE` | `1` | Use the pytest config file (e.g. `pytest.ini`) in the bazel package of the target or its parents. pytest only looks in the runfiles root. | [Example][docs-config-from-package] |
 | `PYTEST_BAZEL_CONSIDER_NAMESPACE_PACKAGES` | `1` | Pass `-o consider_namespace_packages=true` on pytest 8.1+, so that test modules in packages without `__init__.py` do not shadow third-party packages. | [Example][docs-namespace-packages] |
 | `PYTEST_BAZEL_EXACT_TEST_FILTER` | `1` | Select the tests of `--test_filter` by their exact names rather than with `-k`, which matches substrings, e.g. `test_add` would also run `test_add_many`. | [Example][docs-test-filter] |
+| `PYTEST_BAZEL_FULL_ASSERTION_DIFFS` | `0` | Show the whole explanation of a failed `assert` under `bazel test` on pytest 8.4+, rather than the first 8 lines. | [Example][docs-full-assertion-diffs] |
 | `PYTEST_BAZEL_JUNIT_OUTPUT` | `1` | Add the stdout, stderr and logs of failed tests to the JUnit XML, which CI shows. | [Example][docs-junit-output] |
 | `PYTEST_BAZEL_KEEP_FAILED_TMP_PATH` | `1` | Keep the `tmp_path` of failed tests in `TEST_UNDECLARED_OUTPUTS_DIR`, i.e. in `bazel-testlogs/<target>/test.outputs`. Needs pytest 7.3+. | [Example][docs-keep-failed-tmp-path] |
 | `PYTEST_BAZEL_SCOPE_COLLECTION_TO_PACKAGE` | `1` | Only collect tests from the bazel package of the target when no paths are passed. | [Example][docs-scope-collection] |
