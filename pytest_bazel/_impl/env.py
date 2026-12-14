@@ -88,16 +88,6 @@ class BazelEnv:
         """Read the bazel env vars from `env`, e.g. `os.environ`."""
         self.env = env
 
-    def __repr__(self) -> str:
-        """Return the repr of a dataclass, as BazelEnv was one."""
-        return f"BazelEnv(env={self.env!r})"
-
-    def __eq__(self, other: object) -> bool:
-        """Compare the env vars, as a dataclass would."""
-        return isinstance(other, BazelEnv) and self.env == other.env
-
-    __hash__ = None  # type: ignore[assignment]  # Like a dataclass, as env changes.
-
     # Sharding, https://bazel.build/reference/test-encyclopedia#test-sharding
     test_shard_index = _IntVar("TEST_SHARD_INDEX")
     test_shard_status_file = _PathVar("TEST_SHARD_STATUS_FILE")
