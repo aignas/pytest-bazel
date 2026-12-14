@@ -4,28 +4,23 @@ from pathlib import PurePosixPath
 from typing import Optional
 
 
-def _split(text: str, sep: str) -> list[str]:
-    """Split `text` at `sep`, but not inside the parameters of a test, `t[...]`."""
+def _split_filters(test_filter: str) -> list[str]:
+    """Split `a,b` into `a` and `b`, but not the commas of parameters `t[1,2]`."""
     parts = []
     depth = 0
     current = ""
-    for char in text:
+    for char in test_filter:
         if char == "[":
             depth += 1
         elif char == "]":
             depth -= 1
-        if char == sep and depth == 0:
+        if char == "," and depth == 0:
             parts.append(current)
             current = ""
         else:
             current += char
     parts.append(current)
     return [part for part in parts if part]
-
-
-def _split_filters(test_filter: str) -> list[str]:
-    """Split `a,b` into `a` and `b`, but not the commas of parameters `t[1,2]`."""
-    return _split(test_filter, ",")
 
 
 def _split_names(test_filter: str) -> tuple[str, list[str]]:
