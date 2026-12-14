@@ -29,8 +29,14 @@ def _tests(pytester):
     (pytester.path / "pkg" / "test_unrelated.py").write_text("def test_a(): pass\n")
 
 
-def _selected(pytester, test_filter, args=()):
-    env = BazelEnv({"BAZEL_TEST": "1", "TESTBRIDGE_TEST_ONLY": test_filter})
+def _selected(pytester, test_filter, args=(), exact="1"):
+    env = BazelEnv(
+        {
+            "BAZEL_TEST": "1",
+            "TESTBRIDGE_TEST_ONLY": test_filter,
+            "PYTEST_BAZEL_EXACT_TEST_FILTER": exact,
+        }
+    )
     rec = pytester.inline_run(*_pytest_args(args=list(args), env=env))
     passed, _, failed = rec.listoutcomes()
     assert not failed
@@ -111,9 +117,10 @@ def test_filter_with_explicit_paths(pytester):
     ],
     ids=["separate", "attached", "equals", "combined", "combined_attached"],
 )
-def test_filter_is_combined_with_the_k_of_the_user(pytester, user_args):
+@pytest.mark.parametrize("exact", ["1", "0"], ids=["exact", "keyword"])
+def test_filter_is_combined_with_the_k_of_the_user(pytester, user_args, exact):
     """A `-k` in the `args` of the target still applies."""
-    assert _selected(pytester, "test_a", user_args) == [
+    assert _selected(pytester, "test_a", user_args, exact) == [
         "pkg/test_mod.py::TestOther::test_a",
         "pkg/test_mod.py::test_a",
         "pkg/test_unrelated.py::test_a",
