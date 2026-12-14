@@ -43,7 +43,6 @@ py_wheel(
     extra_requires = {
         "all": [
             "pytest-bazel[random]",
-            "pytest-bazel[shard]",
         ],
         "random": ["pytest-randomly"],
         # Kept for compatibility, sharding is now built-in.

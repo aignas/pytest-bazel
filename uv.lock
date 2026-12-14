@@ -961,7 +961,6 @@ requires-dist = [
     { name = "numpy", marker = "extra == 'tests'" },
     { name = "pytest", specifier = ">=7" },
     { name = "pytest-bazel", extras = ["random"], marker = "extra == 'all'" },
-    { name = "pytest-bazel", extras = ["shard"], marker = "extra == 'all'" },
     { name = "pytest-randomly", marker = "extra == 'random'" },
     { name = "pytest-rerunfailures", marker = "extra == 'tests'" },
     { name = "pytest-xdist", marker = "extra == 'tests'" },
