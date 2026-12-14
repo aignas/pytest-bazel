@@ -16,7 +16,6 @@ import pytest
 from pytest_bazel._impl.config import (
     _config_above_runfiles,
     _find_package_config,
-    _ini_keys,
     _ini_paths,
     _ini_values,
     _pytest_config_file,
@@ -247,7 +246,7 @@ def _ini_default_args(
     `--rootdir=.`, see `_package_config`.
     """
     config = _pytest_config_file(args)
-    configured = _ini_keys(config) if config else set()
+    configured = set(_ini_values(config)) if config else set()
     defaults = _ini_defaults(env)
     package = env.test_package
     # A config file outside of the package, e.g. in the runfiles root, is
