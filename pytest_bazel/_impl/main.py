@@ -225,6 +225,23 @@ def _ini_defaults(env: BazelEnv) -> dict[str, str]:
         # real `numpy`. It is ignored on pytest < 8.1, which has no such option.
         defaults["consider_namespace_packages"] = "true"
 
+    # https://docs.pytest.org/en/stable/reference/reference.html#confval-truncation_limit_lines
+    if (
+        env.full_assertion_diffs
+        and not env.is_bazel_run
+        and _pytest_version() >= (8, 4)
+    ):
+        # pytest cuts the explanation of a failed assert to 8 lines, unless it
+        # runs on CI or with -vv. Under `bazel test` the log is all there is.
+        defaults["truncation_limit_lines"] = "0"
+        defaults["truncation_limit_chars"] = "0"
+
+    # https://docs.pytest.org/en/stable/reference/reference.html#confval-collect_imported_tests
+    if env.ignore_imported_tests and _pytest_version() >= (8, 4):
+        # Bazel targets often share tests through `deps`, e.g. a base class
+        # imported into each test module, which pytest would run again there.
+        defaults["collect_imported_tests"] = "false"
+
     # Without args pytest collects everything under the runfiles root, which
     # includes tests of other bazel packages that are pulled in via `deps` or
     # `data`. Limit the collection to the bazel package of the target, pytest
@@ -320,6 +337,14 @@ def _prepare(env: BazelEnv) -> None:
         # the assertion rewriting of pytest write .pyc files next to the
         # sources in the runfiles. They still read the precompiled ones.
         sys.dont_write_bytecode = True
+
+    if env.disable_plugin_autoload:
+        # Bazel puts every plugin in `deps` on the path, and pytest loads them
+        # all, which takes time and makes a test depend on the deps of its
+        # deps. The env var works on every pytest, unlike
+        # `--disable-plugin-autoload` of pytest 8.4, and keeps a value of the
+        # user.
+        env.env.setdefault("PYTEST_DISABLE_PLUGIN_AUTOLOAD", "1")
 
     empty = _empty_config(env)
     if empty:

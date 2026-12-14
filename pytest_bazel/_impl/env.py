@@ -126,6 +126,10 @@ class BazelEnv:
     keep_failed_tmp_path = _Flag(default=True)
     scope_collection_to_package = _Flag(default=True)
     exact_test_filter = _Flag(default=True)
+    # Opt-in flags, which the next major release turns on.
+    disable_plugin_autoload = _Flag(default=False)
+    full_assertion_diffs = _Flag(default=False)
+    ignore_imported_tests = _Flag(default=False)
 
     @property
     def is_test(self) -> bool:
