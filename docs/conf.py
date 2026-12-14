@@ -18,15 +18,9 @@ release = version
 # for more settings
 
 # Any extensions here not built into Sphinx must also be added to
-# the dependencies of //docs/sphinx:sphinx-builder
+# the dependencies of //docs:sphinx-build
 extensions = [
-    "sphinx.ext.autodoc",
     "sphinx.ext.autosectionlabel",
-    "sphinx.ext.autosummary",
-    "sphinx.ext.doctest",
-    "sphinx.ext.duration",
-    "sphinx.ext.extlinks",
-    "sphinx.ext.intersphinx",
     "myst_parser",
     "sphinx_rtd_theme",  # Necessary to get jquery to make flyout work
 ]
@@ -38,19 +32,8 @@ if os.environ.get("READTHEDOCS") == "True":
     # to the original conf.py template comments
     extensions.insert(0, "readthedocs_ext.readthedocs")
 
-exclude_patterns = ["_includes/*"]
-templates_path = ["_templates"]
 primary_domain = None  # The default is 'py', which we don't make much use of
 nitpicky = True
-
-# --- Intersphinx configuration
-
-intersphinx_mapping = {}
-
-# --- Extlinks configuration
-extlinks = {
-    "gh-path": ("https://github.com/aignas/pytest-bazel/tree/main/%s", "%s"),
-}
 
 # --- MyST configuration
 # See https://myst-parser.readthedocs.io/en/latest/configuration.html
@@ -64,10 +47,7 @@ myst_enable_extensions = [
     "attrs_inline",
     "colon_fence",
     "deflist",
-    "substitution",
 ]
-
-myst_substitutions = {}
 
 # -- Options for HTML output
 # See https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
@@ -76,7 +56,6 @@ myst_substitutions = {}
 # See https://sphinx-rtd-theme.readthedocs.io/en/stable/configuring.html for
 # them-specific options
 html_theme = "sphinx_rtd_theme"
-html_theme_options = {}
 
 # The html_context settings are part of the jinja context used by the themes.
 html_context = {
@@ -103,7 +82,6 @@ html_context = {
     "current_version": os.environ.get("READTHEDOCS_VERSION", ""),
 }
 
-# Keep this in sync with the stardoc templates
 html_permalinks_icon = "¶"
 
 # These folders are copied to the documentation's HTML output
@@ -114,11 +92,6 @@ html_static_path = ["_static"]
 html_css_files = [
     "css/custom.css",
 ]
-
-# -- Options for EPUB output
-epub_show_urls = "footnote"
-
-suppress_warnings = []
 
 
 def setup(app):  # noqa: D103
