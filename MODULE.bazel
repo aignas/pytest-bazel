@@ -44,7 +44,6 @@ python = use_extension("@rules_python//python/extensions:python.bzl", "python")
 [
     python.toolchain(
         is_default = version == "3.10",
-        # TODO @aignas 2024-06-29: support setting up all versions
         python_version = version,
     )
     for version in [
@@ -64,7 +63,6 @@ pip.default(default_hub = "pytest_bazel")
 [
     pip.parse(
         hub_name = "pytest_bazel",
-        # TODO @aignas 2024-06-29: support setting up all versions
         python_version = version,
         uv_lock = "//:uv.lock",
     )
