@@ -151,11 +151,6 @@ def _ini_values(path: Path) -> dict[str, object]:
     return _ini_values_or_none(path) or {}
 
 
-def _ini_keys(path: Path) -> set[str]:
-    """Return the names of the options that the pytest config file `path` sets."""
-    return set(_ini_values(path))
-
-
 def _ini_paths(value: object) -> list[str]:
     """Return the paths of an option like `testpaths`, a list in toml files."""
     if isinstance(value, str):

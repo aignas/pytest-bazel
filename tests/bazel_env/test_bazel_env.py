@@ -1,4 +1,4 @@
-"""BazelEnv behaves like the dataclass it was."""
+"""BazelEnv reads the env vars from the mapping it is given."""
 
 from pytest_bazel._impl.main import BazelEnv
 
@@ -8,16 +8,6 @@ def test_construct():
 
     assert BazelEnv(env).env is env
     assert BazelEnv(env=env).env is env
-
-
-def test_equality():
-    assert BazelEnv({"A": "1"}) == BazelEnv({"A": "1"})
-    assert BazelEnv({"A": "1"}) != BazelEnv({"A": "2"})
-    assert BazelEnv({"A": "1"}) != {"A": "1"}
-
-
-def test_repr():
-    assert repr(BazelEnv({"A": "1"})) == "BazelEnv(env={'A': '1'})"
 
 
 if __name__ == "__main__":

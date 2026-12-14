@@ -13,25 +13,13 @@ _TARGET_COMPATIBLE_WITH = select({
     "//conditions:default": ["@platforms//:incompatible"],
 })
 
-# See README.md for instructions. Short version:
-# * `bazel run //docs:docs.serve` in a separate terminal
-# * `ibazel build //docs` to automatically rebuild docs
+# `bazel run //docs:docs.serve` serves the docs locally.
 sphinx_docs(
     name = "docs",
-    srcs = [] + glob(
-        include = [
-            "*.md",
-            "**/*.md",
-            "_static/**",
-            "_includes/**",
-        ],
-        exclude = [
-            "README.md",
-            "_*",
-            "*.inv*",
-        ],
-        allow_empty=True,
-    ),
+    srcs = glob([
+        "**/*.md",
+        "_static/**",
+    ]),
     config = "conf.py",
     formats = [
         "html",

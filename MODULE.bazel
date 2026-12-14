@@ -3,9 +3,6 @@ module(
     version = "0.0.0",
 )
 
-# See https://registry.bazel.build/modules/bazel_skylib
-bazel_dep(name = "bazel_skylib", version = "1.9.2", dev_dependency = True)
-
 # See https://registry.bazel.build/modules/platforms
 bazel_dep(name = "platforms", version = "1.1.0", dev_dependency = True)
 
@@ -47,7 +44,6 @@ python = use_extension("@rules_python//python/extensions:python.bzl", "python")
 [
     python.toolchain(
         is_default = version == "3.10",
-        # TODO @aignas 2024-06-29: support setting up all versions
         python_version = version,
     )
     for version in [
@@ -61,15 +57,12 @@ python = use_extension("@rules_python//python/extensions:python.bzl", "python")
     ]
 ]
 
-use_repo(python, "python_3_12")
-
 pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
 pip.default(default_hub = "pytest_bazel")
 
 [
     pip.parse(
         hub_name = "pytest_bazel",
-        # TODO @aignas 2024-06-29: support setting up all versions
         python_version = version,
         uv_lock = "//:uv.lock",
     )
