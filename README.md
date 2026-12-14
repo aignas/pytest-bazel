@@ -108,12 +108,12 @@ faster.
 <!-- benchmark -->
 | What | Time |
 | --- | --- |
-| Importing pytest without / with `.pyc` files | 345 ms / 129 ms |
-| Importing `pytest_bazel` on top of pytest without / with `.pyc` files | 8.4 ms / 2.1 ms |
-| A run of 200 tests with `pytest --junitxml` / with `pytest_bazel` | 456 ms / 462 ms |
-| `--test_filter` with a name, 20000 tests | 13.8 ms |
-| `--test_filter` with 4 filters, 20000 tests | 42.9 ms |
-| Splitting 20000 tests into shards | 4.6 ms |
+| Importing pytest without / with `.pyc` files | 417 ms / 144 ms |
+| Importing `pytest_bazel` on top of pytest without / with `.pyc` files | 9.2 ms / 2.2 ms |
+| A run of 200 tests with `pytest --junitxml` / with `pytest_bazel` | 469 ms / 481 ms |
+| `--test_filter` with a name, 20000 tests | 14.8 ms |
+| `--test_filter` with 4 filters, 20000 tests | 46.0 ms |
+| Splitting 20000 tests into shards | 5.3 ms |
 
 Medians on Python 3.10.22, pytest 9.2.0, Linux x86_64, 8 CPUs.
 <!-- end benchmark -->

@@ -4,6 +4,9 @@ pytest_bazel_examples:
   annotations:
     target: '//examples/annotations:annotations_test'
     files: ['test.outputs_manifest/ANNOTATIONS']
+  subtests:
+    target: '//examples/subtests:subtests_test'
+    files: ['test.outputs_manifest/ANNOTATIONS']
 ---
 
 # A summary of the results in the test annotations
@@ -47,5 +50,45 @@ $ bazel test //examples/annotations:annotations_test
 $ cat bazel-testlogs/examples/annotations/annotations_test/test.outputs_manifest/ANNOTATIONS
 pytest: 1 failed, 1 passed, 1 skipped
 FAILED examples/annotations/test_annotations.py::test_fails
+```
+<!-- end -->
+
+## Subtests
+
+pytest 9.0 reports each failed subtest as a failure of its test too, so
+`pytest_bazel` counts the tests and the subtests on their own, and lists the
+failed subtests like pytest does in its short test summary. pytest counts the
+subtests that pass only with `-v`.
+
+<!-- source: examples/subtests/test_subtests.py -->
+```{code-block} python
+:caption: examples/subtests/test_subtests.py
+
+def test_even(subtests):
+    for i in range(4):
+        with subtests.test(msg="even", i=i):
+            assert i % 2 == 0
+
+
+def test_ok():
+    pass
+
+
+if __name__ == "__main__":
+    import pytest_bazel
+
+    pytest_bazel.main()
+```
+<!-- end -->
+
+<!-- run: subtests -->
+```console
+$ bazel test //examples/subtests:subtests_test
+//examples/subtests:subtests_test FAILED in <time>
+$ cat bazel-testlogs/examples/subtests/subtests_test/test.outputs_manifest/ANNOTATIONS
+pytest: 1 failed, 1 passed, 2 subtests failed
+SUBFAILED[even] (i=1) examples/subtests/test_subtests.py::test_even
+SUBFAILED[even] (i=3) examples/subtests/test_subtests.py::test_even
+FAILED examples/subtests/test_subtests.py::test_even
 ```
 <!-- end -->
