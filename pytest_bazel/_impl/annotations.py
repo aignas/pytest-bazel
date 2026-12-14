@@ -11,6 +11,8 @@ from pathlib import Path
 
 import pytest
 
+from pytest_bazel._impl.subtests import subtest_name
+
 # The order in which outcomes are listed in the summary.
 _OUTCOMES = ("failed", "error", "passed", "skipped", "xfailed", "xpassed", "deselected")
 
@@ -30,18 +32,38 @@ def pytest_addoption(parser: pytest.Parser) -> None:
 
 
 def summary(stats: Mapping[str, Sequence[object]]) -> str:
-    """Return the annotation text for the terminal reporter `stats`."""
-    counts = [f"{len(stats[o])} {o}" for o in _OUTCOMES if stats.get(o)]
+    """Return the annotation text for the terminal reporter `stats`.
+
+    The failed subtests of a test are in `stats["failed"]` too, so count the
+    tests by their node ids and the subtests on their own.
+    """
+    counts = []
+    subtest_counts = []
+    for outcome in _OUTCOMES:
+        reports = stats.get(outcome, [])
+        tests = {getattr(r, "nodeid", r) for r in reports if not subtest_name(r)}
+        if tests:
+            counts.append(f"{len(tests)} {outcome}")
+        subtests = sum(1 for r in reports if subtest_name(r))
+        if subtests:
+            subtest_counts.append(f"{subtests} subtests {outcome}")
+    passed_subtests = len(stats.get("subtests passed", []))
+    if passed_subtests:
+        subtest_counts.append(f"{passed_subtests} subtests passed")
+    counts.extend(subtest_counts)
     lines = ["pytest: " + (", ".join(counts) or "no tests ran")]
 
-    # Without duplicates, in order.
-    failures = list(
-        dict.fromkeys(
-            f"{outcome.upper()} {getattr(report, 'nodeid', report)}"
-            for outcome in ("failed", "error")
-            for report in stats.get(outcome, [])
-        )
-    )
+    # Without duplicates, in order, with the subtests like pytest shows them.
+    failures = []
+    for outcome in ("failed", "error"):
+        for report in stats.get(outcome, []):
+            nodeid = getattr(report, "nodeid", report)
+            subtest = subtest_name(report)
+            prefix = (
+                outcome.upper() if subtest is None else f"SUB{outcome.upper()}{subtest}"
+            )
+            failures.append(f"{prefix} {nodeid}")
+    failures = list(dict.fromkeys(failures))
 
     lines.extend(failures[:_MAX_FAILURES])
     if len(failures) > _MAX_FAILURES:

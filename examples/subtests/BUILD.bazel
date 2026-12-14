@@ -1,0 +1,10 @@
+load("@rules_python//python:py_test.bzl", "py_test")
+
+# Subtests need pytest 9.0.
+py_test(
+    name = "subtests_test",
+    srcs = ["test_subtests.py"],
+    main = "test_subtests.py",
+    tags = ["manual"],
+    deps = ["//pytest_bazel"],
+)
