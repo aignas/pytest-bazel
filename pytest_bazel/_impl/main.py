@@ -365,6 +365,9 @@ def _pytest_args(*, args: list[str], env: BazelEnv) -> list[str]:
 
     if env.xml_output_file:
         pytest_args.append(f"--junitxml={env.xml_output_file}")
+        if _pytest_version() >= (9, 0):
+            # pytest 9.0 has subtests, see the module.
+            pytest_args.extend(["-p", "pytest_bazel._impl.junit_subtests"])
 
     pytest_args.extend(_basetemp_args(env))
 
