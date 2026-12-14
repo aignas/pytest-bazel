@@ -22,3 +22,8 @@ build:rtd --stamp
 # `bazel run @rules_bazel_integration_test//tools:update_deleted_packages`
 build --deleted_packages=tests/integration
 query --deleted_packages=tests/integration
+
+# Run the tests on the oldest pytest that pytest_bazel supports, see
+# tests/pytest7/BUILD.bazel.
+common:pytest7 --@rules_python//python/config_settings:venv=pytest7
+common:pytest7 --@rules_python//python/config_settings:python_version=3.9

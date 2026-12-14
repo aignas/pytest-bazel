@@ -36,6 +36,16 @@ jobs:
           PYTHON: ${{ matrix.python }}
         run: bazel test //... "--@rules_python//python/config_settings:python_version=$PYTHON"
 
+  # The oldest pytest that pytest_bazel supports, on Python 3.9, see
+  # tests/pytest7/BUILD.bazel. The `build` job tests the latest one.
+  pytest-7:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Test with pytest 7
+        run: bazel test //tests/... --config=pytest7
+
   bazel-versions:
     strategy:
       fail-fast: false

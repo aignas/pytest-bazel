@@ -84,4 +84,11 @@ pip.default(default_hub = "pytest_bazel")
     ]
 ]
 
+# The oldest pytest that pytest_bazel supports, for CI, see
+# tests/pytest7/BUILD.bazel.
+pip.parse(
+    hub_name = "pytest7",
+    python_version = "3.9",
+    requirements_lock = "//tests/pytest7:requirements.txt",
+)
 use_repo(pip, "pypi")
