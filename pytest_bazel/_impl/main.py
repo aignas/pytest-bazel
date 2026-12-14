@@ -338,6 +338,14 @@ def _prepare(env: BazelEnv) -> None:
         # sources in the runfiles. They still read the precompiled ones.
         sys.dont_write_bytecode = True
 
+    if env.disable_plugin_autoload:
+        # Bazel puts every plugin in `deps` on the path, and pytest loads them
+        # all, which takes time and makes a test depend on the deps of its
+        # deps. The env var works on every pytest, unlike
+        # `--disable-plugin-autoload` of pytest 8.4, and keeps a value of the
+        # user.
+        env.env.setdefault("PYTEST_DISABLE_PLUGIN_AUTOLOAD", "1")
+
     empty = _empty_config(env)
     if empty:
         empty.parent.mkdir(parents=True, exist_ok=True)

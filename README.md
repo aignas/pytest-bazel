@@ -60,6 +60,7 @@ These parts of the test encyclopedia are out of scope for `pytest_bazel`:
 [docs-namespace-packages]: https://pytest-bazel.readthedocs.io/latest/features/namespace-packages.html
 [docs-premature-exit]: https://pytest-bazel.readthedocs.io/latest/features/premature-exit.html
 [docs-runs-per-test]: https://pytest-bazel.readthedocs.io/latest/features/runs-per-test.html
+[docs-disable-plugin-autoload]: https://pytest-bazel.readthedocs.io/latest/features/disable-plugin-autoload.html
 [docs-full-assertion-diffs]: https://pytest-bazel.readthedocs.io/latest/features/full-assertion-diffs.html
 [docs-ignore-imported-tests]: https://pytest-bazel.readthedocs.io/latest/features/ignore-imported-tests.html
 [docs-scope-collection]: https://pytest-bazel.readthedocs.io/latest/features/scope-collection.html
@@ -149,6 +150,7 @@ config file is in the package of the target, and with
 | --- | --- | --- | --- |
 | `PYTEST_BAZEL_CONFIG_FROM_PACKAGE` | `1` | Use the pytest config file (e.g. `pytest.ini`) in the bazel package of the target or its parents. pytest only looks in the runfiles root. | [Example][docs-config-from-package] |
 | `PYTEST_BAZEL_CONSIDER_NAMESPACE_PACKAGES` | `1` | Pass `-o consider_namespace_packages=true` on pytest 8.1+, so that test modules in packages without `__init__.py` do not shadow third-party packages. | [Example][docs-namespace-packages] |
+| `PYTEST_BAZEL_DISABLE_PLUGIN_AUTOLOAD` | `0` | Set `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`, so that only the plugins that a test loads, e.g. with `-p`, are used, rather than every plugin in its `deps`. | [Example][docs-disable-plugin-autoload] |
 | `PYTEST_BAZEL_EXACT_TEST_FILTER` | `1` | Select the tests of `--test_filter` by their exact names rather than with `-k`, which matches substrings, e.g. `test_add` would also run `test_add_many`. | [Example][docs-test-filter] |
 | `PYTEST_BAZEL_FULL_ASSERTION_DIFFS` | `0` | Show the whole explanation of a failed `assert` under `bazel test` on pytest 8.4+, rather than the first 8 lines. | [Example][docs-full-assertion-diffs] |
 | `PYTEST_BAZEL_IGNORE_IMPORTED_TESTS` | `0` | Pass `-o collect_imported_tests=false` on pytest 8.4+, so that tests imported into a test module, e.g. from `deps`, do not run again. | [Example][docs-ignore-imported-tests] |
